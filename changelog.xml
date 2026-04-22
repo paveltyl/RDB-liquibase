@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- ================================================================
+         CS 1: Základní schéma
+         Vytvoří tabulky Doctor, Patient, Drug, Prescription s FK vazbami.
+         ================================================================ -->
+    <changeSet id="1-schema" author="pavel">
+
+        <createTable tableName="Doctor">
+            <column name="id_doctor" type="INT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="NVARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createTable tableName="Patient">
+            <column name="id_patient" type="INT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="NVARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createTable tableName="Drug">
+            <column name="id_drug" type="INT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="trademark_drug" type="NVARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="generic_drug" type="NVARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createTable tableName="Prescription">
+            <column name="id_prescription" type="INT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="id_patient" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="id_doctor" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="id_drug" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="Prescription" baseColumnNames="id_doctor"
+                referencedTableName="Doctor" referencedColumnNames="id_doctor"
+                constraintName="FK_Prescription_Doctor"/>
+
+        <addForeignKeyConstraint
+                baseTableName="Prescription" baseColumnNames="id_patient"
+                referencedTableName="Patient" referencedColumnNames="id_patient"
+                constraintName="FK_Prescription_Patient"/>
+
+        <addForeignKeyConstraint
+                baseTableName="Prescription" baseColumnNames="id_drug"
+                referencedTableName="Drug" referencedColumnNames="id_drug"
+                constraintName="FK_Prescription_Drug"/>
+
+    </changeSet>
+
+    <!-- ================================================================
+         CS 2: Počáteční data
+         Vloží vzorové lékaře, pacienty, léky a recepty.
+         ================================================================ -->
+    <changeSet id="2-data" author="pavel">
+
+        <insert tableName="Doctor">
+            <column name="id_doctor" value="1"/>
+            <column name="name" value="Novak"/>
+        </insert>
+        <insert tableName="Doctor">
+            <column name="id_doctor" value="2"/>
+            <column name="name" value="Svoboda"/>
+        </insert>
+        <insert tableName="Doctor">
+            <column name="id_doctor" value="3"/>
+            <column name="name" value="Horak"/>
+        </insert>
+
+        <insert tableName="Patient">
+            <column name="id_patient" value="1"/>
+            <column name="name" value="Kratochvil"/>
+        </insert>
+        <insert tableName="Patient">
+            <column name="id_patient" value="2"/>
+            <column name="name" value="Blaha"/>
+        </insert>
+
+        <insert tableName="Drug">
+            <column name="id_drug" value="1"/>
+            <column name="trademark_drug" value="Augmentin"/>
+            <column name="generic_drug" value="Amoxicillin"/>
+        </insert>
+        <insert tableName="Drug">
+            <column name="id_drug" value="2"/>
+            <column name="trademark_drug" value="Brufen"/>
+            <column name="generic_drug" value="Ibuprofen"/>
+        </insert>
+        <insert tableName="Drug">
+            <column name="id_drug" value="3"/>
+            <column name="trademark_drug" value="Concor"/>
+            <column name="generic_drug" value="Bisoprolol"/>
+        </insert>
+        <insert tableName="Drug">
+            <column name="id_drug" value="4"/>
+            <column name="trademark_drug" value="Vigantol"/>
+            <column name="generic_drug" value="Cholecalciferol"/>
+        </insert>
+
+        <insert tableName="Prescription">
+            <column name="id_prescription" value="1"/>
+            <column name="id_patient" value="1"/>
+            <column name="id_doctor" value="1"/>
+            <column name="id_drug" value="2"/>
+            <column name="date" value="2026-01-10T09:00:00"/>
+        </insert>
+        <insert tableName="Prescription">
+            <column name="id_prescription" value="2"/>
+            <column name="id_patient" value="2"/>
+            <column name="id_doctor" value="2"/>
+            <column name="id_drug" value="1"/>
+            <column name="date" value="2026-02-14T11:30:00"/>
+        </insert>
+
+    </changeSet>
+
+    <!-- ================================================================
+         CS 3: Číselník kategorií léků + datová migrace
+         Přidá tabulku DrugCategory, naplní ji referenčními daty
+         a přiřadí kategorie existujícím lékům (migrace dat).
+         Rollback: odstraní FK, sloupec i tabulku.
+         ================================================================ -->
+    <changeSet id="3-drug-category" author="pavel">
+
+        <createTable tableName="DrugCategory">
+            <column name="id_category" type="INT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <insert tableName="DrugCategory">
+            <column name="id_category" value="1"/>
+            <column name="name" value="Antibiotics"/>
+        </insert>
+        <insert tableName="DrugCategory">
+            <column name="id_category" value="2"/>
+            <column name="name" value="Analgesics"/>
+        </insert>
+        <insert tableName="DrugCategory">
+            <column name="id_category" value="3"/>
+            <column name="name" value="Antihypertensives"/>
+        </insert>
+        <insert tableName="DrugCategory">
+            <column name="id_category" value="4"/>
+            <column name="name" value="Vitamins"/>
+        </insert>
+
+        <addColumn tableName="Drug">
+            <column name="id_category" type="INT"/>
+        </addColumn>
+
+        <!-- Datová migrace: přiřazení kategorií existujícím lékům -->
+        <update tableName="Drug">
+            <column name="id_category" value="1"/>
+            <where>id_drug = 1</where>
+        </update>
+        <update tableName="Drug">
+            <column name="id_category" value="2"/>
+            <where>id_drug = 2</where>
+        </update>
+        <update tableName="Drug">
+            <column name="id_category" value="3"/>
+            <where>id_drug = 3</where>
+        </update>
+        <update tableName="Drug">
+            <column name="id_category" value="4"/>
+            <where>id_drug = 4</where>
+        </update>
+
+        <addForeignKeyConstraint
+                baseTableName="Drug" baseColumnNames="id_category"
+                referencedTableName="DrugCategory" referencedColumnNames="id_category"
+                constraintName="FK_Drug_Category"/>
+
+        <rollback>
+            <dropForeignKeyConstraint baseTableName="Drug" constraintName="FK_Drug_Category"/>
+            <dropColumn tableName="Drug" columnName="id_category"/>
+            <dropTable tableName="DrugCategory"/>
+        </rollback>
+
+    </changeSet>
+
+    <!-- ================================================================
+         CS 4: Rozšíření jména na jméno + příjmení
+         Přidá sloupce first_name a surname k Doctor i Patient.
+         Migruje stávající name → surname (existující data se zachovají).
+         Rollback: odstraní všechny přidané sloupce.
+         ================================================================ -->
+    <changeSet id="4-split-names" author="pavel">
+
+        <addColumn tableName="Doctor">
+            <column name="surname" type="NVARCHAR(50)"/>
+        </addColumn>
+        <addColumn tableName="Doctor">
+            <column name="first_name" type="NVARCHAR(50)"/>
+        </addColumn>
+
+        <!-- Migrace: stávající name je příjmení -->
+        <sql>UPDATE Doctor SET surname = name</sql>
+
+        <addColumn tableName="Patient">
+            <column name="surname" type="NVARCHAR(50)"/>
+        </addColumn>
+        <addColumn tableName="Patient">
+            <column name="first_name" type="NVARCHAR(50)"/>
+        </addColumn>
+
+        <sql>UPDATE Patient SET surname = name</sql>
+
+        <rollback>
+            <dropColumn tableName="Patient" columnName="first_name"/>
+            <dropColumn tableName="Patient" columnName="surname"/>
+            <dropColumn tableName="Doctor" columnName="first_name"/>
+            <dropColumn tableName="Doctor" columnName="surname"/>
+        </rollback>
+
+    </changeSet>
+
+    <!-- ================================================================
+         CS 5: Číselník stavů receptu + datová migrace
+         Přidá tabulku PrescriptionStatus s referenčními daty
+         a přiřadí výchozí stav ISSUED všem existujícím receptům.
+         Rollback: odstraní FK, sloupec i tabulku.
+         ================================================================ -->
+    <changeSet id="5-prescription-status" author="pavel">
+
+        <createTable tableName="PrescriptionStatus">
+            <column name="id_status" type="INT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(100)"/>
+        </createTable>
+
+        <insert tableName="PrescriptionStatus">
+            <column name="id_status" value="1"/>
+            <column name="name" value="ISSUED"/>
+            <column name="description" value="Recept byl vystaven"/>
+        </insert>
+        <insert tableName="PrescriptionStatus">
+            <column name="id_status" value="2"/>
+            <column name="name" value="DISPENSED"/>
+            <column name="description" value="Lék byl vydán v lékárně"/>
+        </insert>
+        <insert tableName="PrescriptionStatus">
+            <column name="id_status" value="3"/>
+            <column name="name" value="EXPIRED"/>
+            <column name="description" value="Platnost receptu vypršela"/>
+        </insert>
+        <insert tableName="PrescriptionStatus">
+            <column name="id_status" value="4"/>
+            <column name="name" value="CANCELLED"/>
+            <column name="description" value="Recept byl zrušen"/>
+        </insert>
+
+        <addColumn tableName="Prescription">
+            <column name="id_status" type="INT"/>
+        </addColumn>
+
+        <!-- Datová migrace: všechny existující recepty dostávají stav ISSUED -->
+        <update tableName="Prescription">
+            <column name="id_status" value="1"/>
+        </update>
+
+        <addNotNullConstraint tableName="Prescription" columnName="id_status" columnDataType="INT"/>
+
+        <addForeignKeyConstraint
+                baseTableName="Prescription" baseColumnNames="id_status"
+                referencedTableName="PrescriptionStatus" referencedColumnNames="id_status"
+                constraintName="FK_Prescription_Status"/>
+
+        <rollback>
+            <dropForeignKeyConstraint baseTableName="Prescription" constraintName="FK_Prescription_Status"/>
+            <dropColumn tableName="Prescription" columnName="id_status"/>
+            <dropTable tableName="PrescriptionStatus"/>
+        </rollback>
+
+    </changeSet>
+
+    <!-- ================================================================
+         CS 6: Tag verze v1.0
+         Označí aktuální stav databáze jako verzi v1.0.
+         Umožňuje rollback celé verze: liquibase:rollback -Dliquibase.rollbackTag=v1.0
+         ================================================================ -->
+    <changeSet id="6-tag-v1.0" author="pavel">
+        <tagDatabase tag="v1.0"/>
+    </changeSet>
+
+</databaseChangeLog>

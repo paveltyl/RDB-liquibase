@@ -1,0 +1,238 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="pavel (generated)" id="1776857523879-1">
+        <createTable tableName="polozka_zakazky">
+            <column autoIncrement="true" computed="false" name="polozka_id" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK__polozka___8830327193245749"/>
+            </column>
+            <column computed="false" name="zakazka_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="typ" type="varchar(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="kod" type="varchar(40)"/>
+            <column computed="false" name="nazev" type="varchar(300)">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" defaultValueConstraintName="DF__polozka_z__mnozs__59FA5E80" defaultValueNumeric="1" name="mnozstvi" type="numeric(12, 3)">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" defaultValue="ks" defaultValueConstraintName="DF__polozka_zaka__mj__5AEE82B9" name="mj" type="varchar(10)">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="jednotkova_cena" type="numeric(12, 2)">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" defaultValueConstraintName="DF__polozka_z__sleva__5BE2A6F2" defaultValueNumeric="0" name="sleva_pct" type="numeric(5, 2)">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" defaultValueComputed="21.00" defaultValueConstraintName="DF__polozka_z__vat_r__5CD6CB2B" name="vat_rate" type="numeric(5, 2)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-2">
+        <createTable tableName="faktura">
+            <column autoIncrement="true" computed="false" name="faktura_id" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK__faktura__4296851AF2606DB8"/>
+            </column>
+            <column computed="false" name="zakazka_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="dodavatel_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="cislo_faktury" type="varchar(30)">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="datum_vystaveni" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="datum_zdan_pln" type="date"/>
+            <column computed="false" name="datum_splatnosti" type="date"/>
+            <column computed="false" name="konstantni_symb" type="varchar(10)"/>
+            <column computed="false" name="hs_objednavka" type="varchar(30)"/>
+            <column computed="false" name="zpusob_uhrady" type="varchar(50)"/>
+            <column computed="false" defaultValue="CZK" defaultValueConstraintName="DF__faktura__mena__5535A963" name="mena" type="char(3)">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="poznamka" type="[varchar] (max)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-3">
+        <createTable tableName="zakazka">
+            <column autoIncrement="true" computed="false" name="zakazka_id" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK__zakazka__5AC46D20254219EF"/>
+            </column>
+            <column computed="false" name="vozidlo_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="cislo_zakazky" type="varchar(30)">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="datum_prijeti" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="datum_ukonceni" type="date"/>
+            <column computed="false" name="km_stav" type="int"/>
+            <column computed="false" name="predmet" type="varchar(300)"/>
+            <column computed="false" name="poznamka" type="[varchar] (max)"/>
+            <column computed="false" defaultValueConstraintName="DF__zakazka__sleva_p__4CA06362" defaultValueNumeric="0" name="sleva_pct_prace" type="numeric(5, 2)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-4">
+        <createTable tableName="diagnosticky_kod">
+            <column autoIncrement="true" computed="false" name="kod_id" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK__diagnost__8F1B785F903C8F6A"/>
+            </column>
+            <column computed="false" name="diagnostika_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="kod" type="varchar(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="popis" type="varchar(300)">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="stav" type="varchar(50)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-5">
+        <createTable tableName="diagnostika">
+            <column autoIncrement="true" computed="false" name="diagnostika_id" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK__diagnost__3D844BA82517C899"/>
+            </column>
+            <column computed="false" name="zakazka_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="datum_cas" type="datetime2">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="system_nazev" type="varchar(200)"/>
+            <column computed="false" name="jednotka" type="varchar(200)"/>
+            <column computed="false" name="jednotka_kod" type="varchar(50)"/>
+            <column computed="false" name="confidentiality" type="varchar(50)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-6">
+        <createTable tableName="platba">
+            <column autoIncrement="true" computed="false" name="platba_id" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK__platba__093F35BFA559E6A3"/>
+            </column>
+            <column computed="false" name="faktura_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="datum_platby" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="castka" type="numeric(12, 2)">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="metoda" type="varchar(50)"/>
+            <column computed="false" name="variabilni_symb" type="varchar(30)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-7">
+        <createTable tableName="vozidlo">
+            <column autoIncrement="true" computed="false" name="vozidlo_id" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK__vozidlo__8F98848A2823808B"/>
+            </column>
+            <column computed="false" name="zakaznik_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="znacka" type="varchar(60)"/>
+            <column computed="false" name="model" type="varchar(60)"/>
+            <column computed="false" name="varianta" type="varchar(60)"/>
+            <column computed="false" name="rok" type="int"/>
+            <column computed="false" name="vin" type="varchar(30)"/>
+            <column computed="false" name="spz" type="varchar(20)"/>
+            <column computed="false" name="motor" type="varchar(80)"/>
+            <column computed="false" name="vykon_kw" type="int"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-8">
+        <createTable tableName="Zamestnanec">
+            <column computed="false" name="cislo_zamestnance" type="int">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK__Zamestna__B993B6DF9F99659A"/>
+            </column>
+            <column computed="false" name="jmeno" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="datum_narozeni" type="date"/>
+            <column computed="false" name="vedouci_id" type="int"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-9">
+        <createTable tableName="dodavatel">
+            <column autoIncrement="true" computed="false" name="dodavatel_id" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK__dodavate__5F931A711C80B745"/>
+            </column>
+            <column computed="false" name="nazev" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="adresa" type="varchar(300)"/>
+            <column computed="false" name="ico" type="varchar(20)"/>
+            <column computed="false" name="dic" type="varchar(20)"/>
+            <column computed="false" name="banka" type="varchar(120)"/>
+            <column computed="false" name="ucet" type="varchar(50)"/>
+            <column computed="false" name="iban" type="varchar(50)"/>
+            <column computed="false" name="bic" type="varchar(20)"/>
+            <column computed="false" name="telefon" type="varchar(50)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-10">
+        <createTable tableName="zakaznik">
+            <column autoIncrement="true" computed="false" name="zakaznik_id" type="bigint">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK__zakaznik__E1536114734D6773"/>
+            </column>
+            <column computed="false" name="jmeno" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column computed="false" name="adresa" type="varchar(300)"/>
+            <column computed="false" name="ico" type="varchar(20)"/>
+            <column computed="false" name="dic" type="varchar(20)"/>
+            <column computed="false" name="email" type="varchar(120)"/>
+            <column computed="false" name="telefon" type="varchar(50)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-11">
+        <addUniqueConstraint columnNames="cislo_faktury" constraintName="UQ__faktura__26566A2D6110E865" tableName="faktura"/>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-12">
+        <addUniqueConstraint columnNames="zakazka_id" constraintName="UQ__faktura__5AC46D2130D4C4EB" tableName="faktura"/>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-13">
+        <addUniqueConstraint columnNames="cislo_zakazky" constraintName="UQ__zakazka__071E6CC5C99A15DC" tableName="zakazka"/>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-14">
+        <addForeignKeyConstraint baseColumnNames="zakazka_id" baseTableName="diagnostika" constraintName="FK__diagnosti__zakaz__628FA481" deferrable="false" initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="zakazka_id" referencedTableName="zakazka" validate="true"/>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-15">
+        <addForeignKeyConstraint baseColumnNames="faktura_id" baseTableName="platba" constraintName="FK__platba__faktura___5FB337D6" deferrable="false" initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="faktura_id" referencedTableName="faktura" validate="true"/>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-16">
+        <addUniqueConstraint columnNames="vin" constraintName="UQ__vozidlo__DDB00C66F05532F5" tableName="vozidlo"/>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-17">
+        <addForeignKeyConstraint baseColumnNames="zakazka_id" baseTableName="polozka_zakazky" constraintName="FK__polozka_z__zakaz__5812160E" deferrable="false" initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="zakazka_id" referencedTableName="zakazka" validate="true"/>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-18">
+        <addForeignKeyConstraint baseColumnNames="dodavatel_id" baseTableName="faktura" constraintName="FK__faktura__dodavat__5441852A" deferrable="false" initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="dodavatel_id" referencedTableName="dodavatel" validate="true"/>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-19">
+        <addForeignKeyConstraint baseColumnNames="zakazka_id" baseTableName="faktura" constraintName="FK__faktura__zakazka__534D60F1" deferrable="false" initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="zakazka_id" referencedTableName="zakazka" validate="true"/>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-20">
+        <addForeignKeyConstraint baseColumnNames="vozidlo_id" baseTableName="zakazka" constraintName="FK__zakazka__vozidlo__4BAC3F29" deferrable="false" initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="vozidlo_id" referencedTableName="vozidlo" validate="true"/>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-21">
+        <addForeignKeyConstraint baseColumnNames="diagnostika_id" baseTableName="diagnosticky_kod" constraintName="FK__diagnosti__diagn__656C112C" deferrable="false" initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="diagnostika_id" referencedTableName="diagnostika" validate="true"/>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-22">
+        <addForeignKeyConstraint baseColumnNames="zakaznik_id" baseTableName="vozidlo" constraintName="FK__vozidlo__zakazni__47DBAE45" deferrable="false" initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="zakaznik_id" referencedTableName="zakaznik" validate="true"/>
+    </changeSet>
+    <changeSet author="pavel (generated)" id="1776857523879-23">
+        <addForeignKeyConstraint baseColumnNames="vedouci_id" baseTableName="Zamestnanec" constraintName="FK__Zamestnan__vedou__4222D4EF" deferrable="false" initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="cislo_zamestnance" referencedTableName="Zamestnanec" validate="true"/>
+    </changeSet>
+</databaseChangeLog>
